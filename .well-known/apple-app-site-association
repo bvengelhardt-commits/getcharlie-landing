@@ -4,7 +4,7 @@
     "details": [
       {
         "appID": "KM65F6372N.app.getcharlie.app",
-        "paths": ["/place/*", "/invite/*", "/share/*"]
+        "paths": ["/place/*", "/invite/*", "/share/*", "/p/*", "/l/*"]
       }
     ]
   }

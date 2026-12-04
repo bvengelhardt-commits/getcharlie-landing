@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "node_modules"
+    ],
+    "rewrites": [
+      { "source": "/p/**", "function": "sharePreview", "region": "us-central1" },
+      { "source": "/l/**", "function": "sharePreview", "region": "us-central1" }
+    ],
+    "headers": [
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json" }
+        ]
+      }
+    ]
+  }
+}
