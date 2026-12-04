@@ -76,11 +76,21 @@
 
 
     /* Features */
-    .features { max-width: 1000px; margin: 0 auto; padding: 60px 5vw; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .features { max-width: 1000px; margin: 0 auto; padding: 60px 5vw 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
     .feature { background: var(--white); border-radius: 20px; padding: 28px; border: 1px solid var(--border); }
     .feature-icon { font-size: 28px; margin-bottom: 14px; }
     .feature h3 { font-weight: 800; font-size: 17px; margin-bottom: 8px; }
     .feature p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .features-also { text-align: center; color: var(--light); font-size: 13px; margin: 0 auto 60px; max-width: 760px; padding: 8px 5vw; }
+
+    /* Social proof */
+    .social-proof { max-width: 760px; margin: 0 auto; padding: 0 5vw 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .testimonial { background: var(--white); border-radius: 20px; border: 1px solid var(--border); padding: 24px; }
+    .testimonial-opening { font-size: 32px; color: var(--red); line-height: 1; margin-bottom: 10px; font-weight: 900; font-family: Georgia, serif; }
+    .testimonial-quote { font-size: 14px; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+    .testimonial-stars { color: #F5A623; font-size: 13px; margin-bottom: 4px; }
+    .testimonial-attr { font-size: 12px; color: var(--light); font-weight: 600; }
+    @media (max-width: 600px) { .social-proof { grid-template-columns: 1fr; } }
 
     /* Section */
     .section { max-width: 760px; margin: 0 auto; padding: 20px 5vw 60px; text-align: center; }
@@ -90,13 +100,14 @@
     /* Guides section */
     .guides-section { max-width: 1000px; margin: 0 auto; padding: 40px 5vw 60px; }
     .guides-header { text-align: center; margin-bottom: 36px; }
-    .guides-label { display: inline-block; background: #FEF2F2; color: var(--red); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; letter-spacing: .04em; text-transform: uppercase; }
+    .guides-label { display: inline-block; background: #FEF2F2; color: var(--red); font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
     .guides-header h2 { font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
     .guides-header p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
-    .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 700px) { .guides-grid { grid-template-columns: 1fr; } }
     .guide-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .15s; }
     .guide-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
-    .guide-cover { width: 100%; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .guide-cover { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
     .guide-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .guide-meta { display: flex; align-items: center; gap: 8px; }
     .guide-city { background: #F3F5FA; color: var(--muted); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
@@ -123,6 +134,9 @@
     .lang-switch a.active { color: var(--red); }
     @media (max-width: 600px) {
       .nav-links .nav-link-hide { display: none; }
+    }
+    @media (max-width: 480px) {
+      .lang-switch { display: none; }
     }
   </style>
   <link rel="alternate" hreflang="de" href="https://www.getcharlie.app/" />
@@ -210,31 +224,27 @@
     <h3>Direkt nachfragen</h3>
     <p>Frag den Empfehler direkt im Chat — zum Beispiel, ob der Tipp noch aktuell ist oder was er sonst empfiehlt.</p>
   </div>
-  <div class="feature">
-    <div class="feature-icon">🔒</div>
-    <h3>Privatsphäre by Design</h3>
-    <p>Du entscheidest, wer deine Empfehlungen sieht — nur du, Freunde, oder alle. Keine öffentlichen Profile ohne dein OK.</p>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">⚡</div>
-    <h3>Schnell erfassen</h3>
-    <p>Ort per Suche, Stimme oder direkt auf der Karte hinzufügen. In Sekunden gespeichert, auch unterwegs.</p>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">📸</div>
-    <h3>Fotos &amp; Kommentare</h3>
-    <p>Füge Fotos und persönliche Notizen zu deinen Empfehlungen hinzu — für dich und deine Freunde.</p>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">📥</div>
-    <h3>Google Maps Import</h3>
-    <p>Importiere deine bestehenden Google Maps Bewertungen mit einem Klick via Google Takeout.</p>
-  </div>
 </div>
+<p class="features-also">Außerdem: Privatsphäre-Einstellungen · Fotos &amp; Notizen · Spracherfassung · Google-Maps-Import</p>
+
+<section class="social-proof">
+  <div class="testimonial">
+    <div class="testimonial-opening">"</div>
+    <p class="testimonial-quote">Endlich weiß ich, wer hinter einer Empfehlung steckt. Meine Freunde haben viel bessere Tipps als jede App.</p>
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-attr">App Store · Deutschland</div>
+  </div>
+  <div class="testimonial">
+    <div class="testimonial-opening">"</div>
+    <p class="testimonial-quote">Super für Reisen — ich frage in der App, und meine Freunde antworten direkt mit ihren Lieblingsorten vor Ort.</p>
+    <div class="testimonial-stars">★★★★★</div>
+    <div class="testimonial-attr">App Store · Deutschland</div>
+  </div>
+</section>
 
 <section class="guides-section" id="guides">
   <div class="guides-header">
-    <div class="guides-label">Beispiel-Guides</div>
+    <div class="guides-label">Guides</div>
     <h2>Was Freunde empfehlen</h2>
     <p>Kuratierte Listen aus echten Empfehlungen — damit du siehst, wie Charlie funktioniert.</p>
   </div>
