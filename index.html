@@ -93,16 +93,22 @@
     .guides-label { display: inline-block; background: #FEF2F2; color: var(--red); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; letter-spacing: .04em; text-transform: uppercase; }
     .guides-header h2 { font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
     .guides-header p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
-    .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .guide-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); padding: 24px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 8px; transition: box-shadow .2s, transform .15s; }
+    .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .guide-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .15s; }
     .guide-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
-    .guide-emoji { font-size: 36px; }
-    .guide-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .guide-cover { width: 100%; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .guide-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .guide-meta { display: flex; align-items: center; gap: 8px; }
     .guide-city { background: #F3F5FA; color: var(--muted); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
     .guide-count { font-size: 12px; color: var(--light); }
     .guide-title { font-weight: 800; font-size: 16px; line-height: 1.35; }
-    .guide-places { font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .guide-cta { font-size: 13px; font-weight: 700; color: var(--red); margin-top: 4px; }
+    .guide-places { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .guide-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .guide-btn { flex: 1; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 4px; border-radius: 10px; transition: background .15s; }
+    .guide-btn-app { background: var(--red); color: #fff; }
+    .guide-btn-app:hover { background: var(--red-dark); }
+    .guide-btn-web { background: #F3F5FA; color: var(--text); border: 1px solid var(--border); }
+    .guide-btn-web:hover { background: var(--border); }
 
     /* Footer */
     footer { border-top: 1px solid var(--border); padding: 32px 5vw; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--white); }
@@ -233,36 +239,51 @@
     <p>Kuratierte Listen aus echten Empfehlungen — damit du siehst, wie Charlie funktioniert.</p>
   </div>
   <div class="guides-grid">
-    <a class="guide-card" href="https://getcharlie.app/l/BerlinResto26" target="_blank" rel="noopener">
-      <div class="guide-emoji">🍽️</div>
-      <div class="guide-meta">
-        <span class="guide-city">Berlin</span>
-        <span class="guide-count">18 Orte</span>
+    <div class="guide-card">
+      <div class="guide-cover" style="background: linear-gradient(135deg, #FDE8E8, #F5BCBC)">🍽️</div>
+      <div class="guide-body">
+        <div class="guide-meta">
+          <span class="guide-city">Berlin</span>
+          <span class="guide-count">18 Orte</span>
+        </div>
+        <div class="guide-title">Restaurants in Berlin, die wir lieben</div>
+        <div class="guide-places">Gazzo · Hamy Cafe · NENI · Il Casolare · und 14 weitere</div>
+        <div class="guide-actions">
+          <a class="guide-btn guide-btn-app" href="https://getcharlie.app/l/BerlinResto26" target="_blank" rel="noopener">In App öffnen</a>
+          <a class="guide-btn guide-btn-web" href="https://www.charliesrecos.com" target="_blank" rel="noopener">Im Web</a>
+        </div>
       </div>
-      <div class="guide-title">Restaurants in Berlin, die wir lieben</div>
-      <div class="guide-places">Gazzo · Hamy Cafe · NENI · Il Casolare · und 14 weitere</div>
-      <div class="guide-cta">Liste öffnen →</div>
-    </a>
-    <a class="guide-card" href="https://getcharlie.app/l/BerlinCafe26" target="_blank" rel="noopener">
-      <div class="guide-emoji">☕</div>
-      <div class="guide-meta">
-        <span class="guide-city">Berlin</span>
-        <span class="guide-count">16 Orte</span>
+    </div>
+    <div class="guide-card">
+      <div class="guide-cover" style="background: linear-gradient(135deg, #FEF3E2, #FDDBA0)">☕</div>
+      <div class="guide-body">
+        <div class="guide-meta">
+          <span class="guide-city">Berlin</span>
+          <span class="guide-count">16 Orte</span>
+        </div>
+        <div class="guide-title">Cafés &amp; Bars in Berlin</div>
+        <div class="guide-places">Five Elephant · Prater Biergarten · Bar Tausend · Green Door · und 12 weitere</div>
+        <div class="guide-actions">
+          <a class="guide-btn guide-btn-app" href="https://getcharlie.app/l/BerlinCafe26" target="_blank" rel="noopener">In App öffnen</a>
+          <a class="guide-btn guide-btn-web" href="https://www.charliesrecos.com" target="_blank" rel="noopener">Im Web</a>
+        </div>
       </div>
-      <div class="guide-title">Cafés & Bars in Berlin</div>
-      <div class="guide-places">Five Elephant · Prater Biergarten · Bar Tausend · Green Door · und 12 weitere</div>
-      <div class="guide-cta">Liste öffnen →</div>
-    </a>
-    <a class="guide-card" href="https://getcharlie.app/l/BerlinBest26" target="_blank" rel="noopener">
-      <div class="guide-emoji">✨</div>
-      <div class="guide-meta">
-        <span class="guide-city">Berlin</span>
-        <span class="guide-count">15 Orte</span>
+    </div>
+    <div class="guide-card">
+      <div class="guide-cover" style="background: linear-gradient(135deg, #EEF0FD, #C9CEFA)">✨</div>
+      <div class="guide-body">
+        <div class="guide-meta">
+          <span class="guide-city">Berlin</span>
+          <span class="guide-count">15 Orte</span>
+        </div>
+        <div class="guide-title">Besonderes in Berlin</div>
+        <div class="guide-places">Futurium · Teufelsberg · Vabali · Markthalle Neun · und 11 weitere</div>
+        <div class="guide-actions">
+          <a class="guide-btn guide-btn-app" href="https://getcharlie.app/l/BerlinBest26" target="_blank" rel="noopener">In App öffnen</a>
+          <a class="guide-btn guide-btn-web" href="https://www.charliesrecos.com" target="_blank" rel="noopener">Im Web</a>
+        </div>
       </div>
-      <div class="guide-title">Besonderes in Berlin</div>
-      <div class="guide-places">Futurium · Teufelsberg · Vabali · Markthalle Neun · und 11 weitere</div>
-      <div class="guide-cta">Liste öffnen →</div>
-    </a>
+    </div>
   </div>
 </section>
 
